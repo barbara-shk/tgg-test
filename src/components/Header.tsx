@@ -10,7 +10,9 @@ function Logo() {
 function TrustBadge() {
   return (
     <span className="flex items-center gap-1 text-xs">
-      <span className="w-3 h-3 bg-green-400 rounded-full flex items-center justify-center text-black">✓</span>
+      <span className="w-3 h-3 bg-green-400 rounded-full flex items-center justify-center text-black">
+        ✓
+      </span>
       SECURE
     </span>
   );
@@ -19,7 +21,7 @@ function TrustBadge() {
 function StarRating() {
   return <span className="text-green-400 text-xs">★★★★★</span>;
 }
- 
+
 export default function Header() {
   return (
     <header className="bg-black text-white p-4">

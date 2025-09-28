@@ -1,7 +1,7 @@
 'use client';
 
 import { FormProvider } from '@/context/FormContext';
-import './globals.css'; 
+import './globals.css';
 
 export default function RootLayout({
   children,
@@ -11,7 +11,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
         <title>PCP Pal</title>
       </head>
       <body className="bg-gray-100 min-h-screen">

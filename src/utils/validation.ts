@@ -15,7 +15,10 @@ export const validateRequired = (value: string, fieldName: string): string => {
   return '';
 };
 
-export const validateContactInfo = (mobile: string, email: string): ValidationErrors => {
+export const validateContactInfo = (
+  mobile: string,
+  email: string
+): ValidationErrors => {
   // TODO: Combine mobile and email validation
   const errors: ValidationErrors = {};
   return errors;
@@ -26,13 +29,22 @@ export const validatePostcode = (postcode: string): string => {
   return '';
 };
 
-export const validatePersonalDetails = (title: string, firstName: string, surname: string, dateOfBirth: { day: string, month: string, year: string }): ValidationErrors => {
+export const validatePersonalDetails = (
+  title: string,
+  firstName: string,
+  surname: string,
+  dateOfBirth: { day: string; month: string; year: string }
+): ValidationErrors => {
   // TODO: Validate personal details form
   const errors: ValidationErrors = {};
   return errors;
 };
 
-export const validateAddress = (addressData: { postcode: string, addressLine1: string, townCity: string }): ValidationErrors => {
+export const validateAddress = (addressData: {
+  postcode: string;
+  addressLine1: string;
+  townCity: string;
+}): ValidationErrors => {
   // TODO: Validate address form
   const errors: ValidationErrors = {};
   return errors;
