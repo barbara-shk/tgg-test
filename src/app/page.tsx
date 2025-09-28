@@ -9,14 +9,14 @@ export default function LandingPage() {
   const router = useRouter();
 
   const handleStartClaim = () => {
-    router.push('/personal-details');
+    router.push('/address');
   };
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       Page
       <Button onClick={handleStartClaim} className="mb-6">
-        🔍 Find My Agreements
+        Find My Agreements
       </Button>
       <Footer />
     </div>
