@@ -31,41 +31,43 @@ export default function ContactInfoPage() {
           We will use these details to cross reference any car finance agreements you've had.
         </p>
  
-        <div className="bg-gray-100 p-4 rounded mb-6">
-          <p className="text-sm text-gray-600 mb-2">Previous data: {contextData.personalDetails?.firstName} {contextData.personalDetails?.surname}</p>
-        </div>
+        <aside className="bg-gray-100 p-4 rounded mb-6">
+          <p className="text-sm text-gray-600">
+            Previous data: {contextData.personalDetails?.firstName} {contextData.personalDetails?.surname}
+          </p>
+        </aside>
 
         <form className="space-y-6">
-          <div>
-            <h2 className="text-lg font-semibold mb-2 text-gray-600">Your Mobile Number</h2>
+          <fieldset>
+            <legend className="text-lg font-semibold mb-2 text-gray-600">Your Mobile Number</legend>
             <p className="text-sm text-gray-600 mb-3">For example: 07123456789</p>
             <input
               type="tel"
               value={formData.mobile}
               onChange={(e) => setLocalFormData({ ...formData, mobile: e.target.value })}
               placeholder="Enter Mobile Number"
+              aria-label="Mobile number"
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-gray-700"
             />
-          </div>
+          </fieldset>
 
-          <div>
-            <h2 className="text-lg font-semibold mb-2 text-gray-600">Your Email Address</h2>
+          <fieldset>
+            <legend className="text-lg font-semibold mb-2 text-gray-600">Your Email Address</legend>
             <p className="text-sm text-gray-600 mb-3">For example: John@example.co.uk</p>
             <input
               type="email"
               value={formData.email}
               onChange={(e) => setLocalFormData({ ...formData, email: e.target.value })}
               placeholder="Enter Email Address"
+              aria-label="Email address"
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-gray-700"
             />
-          </div>
-        </form>
+          </fieldset>
 
-        <div className="mt-8">
           <Button onClick={handleNext}>
-             Find My Agreements
+            Find My Agreements
           </Button>
-        </div>
+        </form>
       </main>
 
       <Footer />
