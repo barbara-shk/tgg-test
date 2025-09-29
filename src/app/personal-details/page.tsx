@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
+import Input from '@/components/Input';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -65,7 +66,7 @@ export default function PersonalDetailsPage() {
           <Field label="Title">
             <select
               value={formData.title}
-              onChange={(e) => setLocalFormData({ ...formData, title: e.target.value })}
+              onChange={(event) => setLocalFormData({ ...formData, title: event.target.value })}
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
             >
               <option value="">Select Title</option>
@@ -78,20 +79,19 @@ export default function PersonalDetailsPage() {
           </Field>
 
           <Field label="First Name">
-            <input
+            <Input
               type="text"
               value={formData.firstName}
-              onChange={(e) => setLocalFormData({ ...formData, firstName: e.target.value })}
-              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+              onChange={(value) => setLocalFormData({ ...formData, firstName: value })}
               placeholder="Enter your first name"
             />
           </Field>
 
           <Field label="Surname">
-            <input
+            <Input
               type="text"
               value={formData.surname}
-              onChange={(e) => setLocalFormData({ ...formData, surname: e.target.value })}
+              onChange={(value) => setLocalFormData({ ...formData, surname: value })}
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
               placeholder="Enter your surname"
             />
@@ -99,28 +99,25 @@ export default function PersonalDetailsPage() {
 
           <Field label="Date of Birth">
             <div className="grid grid-cols-3 gap-2">
-              <input
+              <Input
                 type="text"
                 placeholder="DD"
                 value={formData.day}
-                onChange={(e) => setLocalFormData({ ...formData, day: e.target.value })}
-                className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                onChange={(value) => setLocalFormData({ ...formData, day: value })} 
                 maxLength={2}
               />
-              <input
+              <Input
                 type="text"
                 placeholder="MM"
                 value={formData.month}
-                onChange={(e) => setLocalFormData({ ...formData, month: e.target.value })}
-                className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                onChange={(value) => setLocalFormData({ ...formData, month: value })} 
                 maxLength={2}
               />
-              <input
+              <Input
                 type="text"
                 placeholder="YYYY"
                 value={formData.year}
-                onChange={(e) => setLocalFormData({ ...formData, year: e.target.value })}
-                className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+                onChange={(value) => setLocalFormData({ ...formData, year: value })} 
                 maxLength={4}
               />
             </div>

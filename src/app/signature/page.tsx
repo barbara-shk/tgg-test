@@ -1,27 +1,24 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react'; 
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import Button from '@/components/Button';
+import Footer from '@/components/Footer'; 
 import { useForm } from '@/context/FormContext';
+import Button from '@/components/Button';
 
 export default function ContactInfoPage() { 
   const { formData: contextData } = useForm();
- 
-  const [formData, setLocalFormData] = useState({
-    mobile: contextData.contactInfo?.mobile || '',
-    email: contextData.contactInfo?.email || '',
-  });
-
+  
   const handleNext = () => {
-    console.log('Saved info:', formData); 
+    console.log('Saved info:', contextData); 
   };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header /> 
+      <Button onClick={handleNext} className="mb-6">
+        Reveal info
+      </Button>
       <Footer />
     </div>
   );
