@@ -1,25 +1,33 @@
 function Logo() {
   return (
-    <h1 className="flex items-center gap-2">
-      <span className="text-green-400 text-xl font-bold">✓</span>
-      <span className="text-xl font-bold">PCP Pal</span>
-    </h1>
+    <a href="/">
+      <img 
+        src="/assets/logo_header.svg" 
+        alt="PCP Pal" 
+        className="h-8 cursor-pointer"
+      />
+    </a>
   );
 }
 
-function TrustBadge() {
+function TrustpilotBadge() {
   return (
-    <span className="flex items-center gap-1 text-xs">
-      <span className="w-3 h-3 bg-green-400 rounded-full flex items-center justify-center text-black">
-        ✓
-      </span>
-      SECURE
-    </span>
+    <img 
+      src="/assets/trustpilot.svg" 
+      alt="Trustpilot Rating" 
+      className="h-6"
+    />
   );
 }
 
-function StarRating() {
-  return <span className="text-green-400 text-xs">★★★★★</span>;
+function SecureSSLBadge() {
+  return (
+    <img 
+      src="/assets/secure_ssl.svg" 
+      alt="Secure SSL Encryption" 
+      className="h-6"
+    />
+  );
 }
 
 export default function Header() {
@@ -28,8 +36,8 @@ export default function Header() {
       <nav className="flex items-center justify-between">
         <Logo />
         <aside className="flex items-center gap-3">
-          <StarRating />
-          <TrustBadge />
+          <TrustpilotBadge />
+          <SecureSSLBadge />
         </aside>
       </nav>
     </header>

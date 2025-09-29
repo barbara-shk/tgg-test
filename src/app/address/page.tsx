@@ -131,7 +131,7 @@ export default function AddressPage() {
                 Please check the details above are correct before continuing.
               </p>
 
-              <Button onClick={handleNext}>Next →</Button>
+              <Button onClick={handleNext}>Next &gt;</Button>
             </fieldset>
           )}
         </form>
