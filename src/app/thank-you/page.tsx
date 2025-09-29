@@ -8,9 +8,7 @@ export default function ThankYouPage() {
   const { formData } = useForm();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-
+    <div className="min-h-screen flex flex-col"> 
       <main className="flex-1 p-6 max-w-md mx-auto flex items-center justify-center">
         <section className="text-center space-y-4">
           <h1 className="text-3xl font-bold text-green-600">
@@ -18,9 +16,7 @@ export default function ThankYouPage() {
             now submitted.
           </h1>
         </section>
-      </main>
-
-      <Footer />
+      </main> 
     </div>
   );
 }

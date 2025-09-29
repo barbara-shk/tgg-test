@@ -12,13 +12,10 @@ export default function LandingPage() {
     router.push('/address');
   };
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      Page
+    <div className="min-h-screen flex flex-col"> 
       <Button onClick={handleStartClaim} className="mb-6">
         Find My Agreements
-      </Button>
-      <Footer />
+      </Button> 
     </div>
   );
 }

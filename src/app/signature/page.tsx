@@ -27,9 +27,7 @@ export default function SignaturePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-
+    <div className="min-h-screen flex flex-col"> 
       <main className="flex-1 p-6 max-w-md mx-auto bg-white">
         <form className="space-y-6">
           <fieldset className="relative">
@@ -65,8 +63,7 @@ export default function SignaturePage() {
           </Button>
         </form>
       </main>
-
-      <Footer />
+ 
     </div>
   );
 }

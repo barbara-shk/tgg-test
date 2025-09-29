@@ -60,9 +60,7 @@ export default function PersonalDetailsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-
+    <div className="min-h-screen flex flex-col"> 
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">Your Personal Details</h1>
         <p className="text-gray-600 mb-6">
@@ -146,8 +144,7 @@ export default function PersonalDetailsPage() {
           <Button onClick={handleNext}>Next &gt;</Button>
         </form>
       </main>
-
-      <Footer />
+ 
     </div>
   );
 }

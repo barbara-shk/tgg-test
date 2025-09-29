@@ -23,8 +23,7 @@ export default function ContactInfoPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
+    <div className="min-h-screen flex flex-col"> 
 
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">
@@ -82,8 +81,7 @@ export default function ContactInfoPage() {
           <Button onClick={handleNext}>Find My Agreements</Button>
         </form>
       </main>
-
-      <Footer />
+ 
     </div>
   );
 }

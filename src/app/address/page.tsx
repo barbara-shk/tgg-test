@@ -62,9 +62,7 @@ export default function AddressPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-
+    <div className="min-h-screen flex flex-col"> 
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">Your Current Address</h1>
         <p className="text-gray-600 mb-6">
@@ -137,9 +135,7 @@ export default function AddressPage() {
             </fieldset>
           )}
         </form>
-      </main>
-
-      <Footer />
+      </main> 
     </div>
   );
 }
