@@ -4,6 +4,7 @@ import { FormProvider } from '@/context/FormContext';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Subheader from '@/components/Subheader';
 
 export default function RootLayout({
   children,
@@ -23,6 +24,7 @@ export default function RootLayout({
         <FormProvider>
           <div className="max-w-md mx-auto bg-white min-h-screen">
             <Header />
+            <Subheader />
             {children}
             <Footer />
           </div>
