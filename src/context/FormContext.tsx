@@ -1,28 +1,34 @@
 'use client';
 
 import { createContext, useContext, useState, ReactNode } from 'react';
- import { FormData } from '@/types';
- 
+import { FormData } from '@/types';
+
 const initialFormData: FormData = {
   personalDetails: {
     title: '',
     firstName: '',
     surname: '',
-    dateOfBirth: { day: '', month: '', year: '' }
+    dateOfBirth: { day: '', month: '', year: '' },
   },
   contactInfo: { mobile: '', email: '' },
-  address: { postcode: '', addressLine1: '', addressLine2: '', townCity: '', county: '' },
-  signature: ''
+  address: {
+    postcode: '',
+    addressLine1: '',
+    addressLine2: '',
+    townCity: '',
+    county: '',
+  },
+  signature: '',
 };
 
 interface FormContextType {
-  formData: FormData; 
+  formData: FormData;
   setFormData: (data: FormData) => void;
 }
 
 const FormContext = createContext<FormContextType | undefined>(undefined);
 
-export function FormProvider({ children }: { children: ReactNode }) { 
+export function FormProvider({ children }: { children: ReactNode }) {
   const [formData, setFormData] = useState(initialFormData);
 
   return (

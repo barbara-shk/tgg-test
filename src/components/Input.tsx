@@ -7,16 +7,17 @@ interface InputProps {
   maxLength?: number;
 }
 
-export default function Input({ 
-  type = 'text', 
-  value, 
-  onChange, 
-  placeholder, 
+export default function Input({
+  type = 'text',
+  value,
+  onChange,
+  placeholder,
   className = '',
-  maxLength
+  maxLength,
 }: InputProps) {
-  const baseClasses = 'w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-gray-700';
-  
+  const baseClasses =
+    'w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-gray-700';
+
   return (
     <input
       type={type}

@@ -19,9 +19,9 @@ export default function AddressPage() {
     townCity: '',
     county: '',
   });
-  
+
   const [showAddressFields, setShowAddressFields] = useState(false);
- 
+
   useEffect(() => {
     setLocalFormData({
       postcode: contextData.address?.postcode || '',
@@ -30,7 +30,7 @@ export default function AddressPage() {
       townCity: contextData.address?.townCity || '',
       county: contextData.address?.county || '',
     });
- 
+
     if (contextData.address?.postcode) {
       setShowAddressFields(true);
     }
@@ -39,11 +39,11 @@ export default function AddressPage() {
   const handleSearch = () => {
     if (formData.postcode.trim()) {
       setShowAddressFields(true);
-      console.log('Searching postcode:', formData.postcode); 
+      console.log('Searching postcode:', formData.postcode);
     }
   };
 
-  const handleNext = () => { 
+  const handleNext = () => {
     const address = {
       postcode: formData.postcode,
       addressLine1: formData.addressLine1,
@@ -54,17 +54,17 @@ export default function AddressPage() {
 
     setFormData({
       ...contextData,
-      address: address
+      address: address,
     });
 
     console.log('Saved address:', address);
-    router.push('/personal-details'); 
+    router.push('/personal-details');
   };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">Your Current Address</h1>
         <p className="text-gray-600 mb-6">
@@ -73,56 +73,67 @@ export default function AddressPage() {
 
         <form className="space-y-6">
           <fieldset>
-            <legend className="text-lg font-semibold mb-2">Enter your postcode and tap 'Search':</legend>
+            <legend className="text-lg font-semibold mb-2">
+              Enter your postcode and tap 'Search':
+            </legend>
             <div className="flex gap-2">
               <Input
                 type="text"
                 value={formData.postcode}
-                onChange={(value) => setLocalFormData({ ...formData, postcode: value })}
-                placeholder="Enter your postcode"/>
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, postcode: value })
+                }
+                placeholder="Enter your postcode"
+              />
               <Button onClick={handleSearch} variant="primary" className="px-6">
                 Search
               </Button>
             </div>
           </fieldset>
- 
+
           {showAddressFields && (
             <fieldset className="space-y-4">
               <Input
                 type="text"
                 value={formData.addressLine1}
-                onChange={(value) => setLocalFormData({ ...formData, addressLine1: value })}
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, addressLine1: value })
+                }
                 placeholder="Address Line 1"
               />
-              
+
               <Input
                 type="text"
                 value={formData.addressLine2}
-                onChange={(value) => setLocalFormData({ ...formData, addressLine2: value })}
-                placeholder="Address Line 2" 
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, addressLine2: value })
+                }
+                placeholder="Address Line 2"
               />
-              
+
               <Input
                 type="text"
                 value={formData.townCity}
-                onChange={(value) => setLocalFormData({ ...formData, townCity: value })}
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, townCity: value })
+                }
                 placeholder="Town/City"
               />
-              
+
               <Input
                 type="text"
                 value={formData.county}
-                onChange={(value) => setLocalFormData({ ...formData, county: value })}
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, county: value })
+                }
                 placeholder="County"
               />
-              
+
               <p className="text-sm text-gray-600">
                 Please check the details above are correct before continuing.
               </p>
 
-              <Button onClick={handleNext}>
-                Next →
-              </Button>
+              <Button onClick={handleNext}>Next →</Button>
             </fieldset>
           )}
         </form>

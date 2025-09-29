@@ -8,10 +8,18 @@ import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-gray-700 mb-2 block">{label}</span>
+      <span className="text-sm font-medium text-gray-700 mb-2 block">
+        {label}
+      </span>
       {children}
     </label>
   );
@@ -41,10 +49,10 @@ export default function PersonalDetailsPage() {
         year: formData.year,
       },
     };
- 
+
     setFormData({
       ...contextData,
-      personalDetails: personalDetails
+      personalDetails: personalDetails,
     });
 
     console.log('Saved to context:', personalDetails);
@@ -66,7 +74,9 @@ export default function PersonalDetailsPage() {
           <Field label="Title">
             <select
               value={formData.title}
-              onChange={(event) => setLocalFormData({ ...formData, title: event.target.value })}
+              onChange={(event) =>
+                setLocalFormData({ ...formData, title: event.target.value })
+              }
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
             >
               <option value="">Select Title</option>
@@ -82,7 +92,9 @@ export default function PersonalDetailsPage() {
             <Input
               type="text"
               value={formData.firstName}
-              onChange={(value) => setLocalFormData({ ...formData, firstName: value })}
+              onChange={(value) =>
+                setLocalFormData({ ...formData, firstName: value })
+              }
               placeholder="Enter your first name"
             />
           </Field>
@@ -91,7 +103,9 @@ export default function PersonalDetailsPage() {
             <Input
               type="text"
               value={formData.surname}
-              onChange={(value) => setLocalFormData({ ...formData, surname: value })}
+              onChange={(value) =>
+                setLocalFormData({ ...formData, surname: value })
+              }
               className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
               placeholder="Enter your surname"
             />
@@ -103,21 +117,27 @@ export default function PersonalDetailsPage() {
                 type="text"
                 placeholder="DD"
                 value={formData.day}
-                onChange={(value) => setLocalFormData({ ...formData, day: value })} 
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, day: value })
+                }
                 maxLength={2}
               />
               <Input
                 type="text"
                 placeholder="MM"
                 value={formData.month}
-                onChange={(value) => setLocalFormData({ ...formData, month: value })} 
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, month: value })
+                }
                 maxLength={2}
               />
               <Input
                 type="text"
                 placeholder="YYYY"
                 value={formData.year}
-                onChange={(value) => setLocalFormData({ ...formData, year: value })} 
+                onChange={(value) =>
+                  setLocalFormData({ ...formData, year: value })
+                }
                 maxLength={4}
               />
             </div>
