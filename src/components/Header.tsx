@@ -1,9 +1,9 @@
 function Logo() {
   return (
     <a href="/">
-      <img 
-        src="/assets/logo_header.svg" 
-        alt="PCP Pal" 
+      <img
+        src="/assets/logo_header.svg"
+        alt="PCP Pal"
         className="h-8 cursor-pointer"
       />
     </a>
@@ -12,19 +12,15 @@ function Logo() {
 
 function TrustpilotBadge() {
   return (
-    <img 
-      src="/assets/trustpilot.svg" 
-      alt="Trustpilot Rating" 
-      className="h-6"
-    />
+    <img src="/assets/trustpilot.svg" alt="Trustpilot Rating" className="h-6" />
   );
 }
 
 function SecureSSLBadge() {
   return (
-    <img 
-      src="/assets/secure_ssl.svg" 
-      alt="Secure SSL Encryption" 
+    <img
+      src="/assets/secure_ssl.svg"
+      alt="Secure SSL Encryption"
       className="h-6"
     />
   );

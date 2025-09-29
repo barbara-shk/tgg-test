@@ -1,12 +1,12 @@
 'use client';
 
-import { usePathname } from 'next/navigation'; 
+import { usePathname } from 'next/navigation';
 import { SUBHEADER_CONSTANTS } from '@/constants/subheader';
-
 
 export default function Subheader() {
   const pathname = usePathname();
-  const text = SUBHEADER_CONSTANTS[pathname as keyof typeof SUBHEADER_CONSTANTS] || '';
+  const text =
+    SUBHEADER_CONSTANTS[pathname as keyof typeof SUBHEADER_CONSTANTS] || '';
 
   if (!text) return null;
 

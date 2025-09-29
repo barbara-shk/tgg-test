@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
+import TrustBanner from '@/components/TrustBanner';
 
 export default function ContactInfoPage() {
   const router = useRouter();
@@ -23,8 +24,7 @@ export default function ContactInfoPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col"> 
-
+    <div className="min-h-screen flex flex-col">
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">
           Enter Mobile Number and Email Address
@@ -79,9 +79,10 @@ export default function ContactInfoPage() {
           </fieldset>
 
           <Button onClick={handleNext}>Find My Agreements</Button>
+
+          <TrustBanner variant="short" className="mb-6" />
         </form>
       </main>
- 
     </div>
   );
 }

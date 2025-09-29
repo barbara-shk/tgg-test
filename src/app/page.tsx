@@ -1,8 +1,7 @@
 'use client';
 
 import Button from '@/components/Button';
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
+import TrustBanner from '@/components/TrustBanner';
 import { useRouter } from 'next/navigation';
 
 export default function LandingPage() {
@@ -12,10 +11,11 @@ export default function LandingPage() {
     router.push('/address');
   };
   return (
-    <div className="min-h-screen flex flex-col"> 
+    <div className="flex flex-col">
       <Button onClick={handleStartClaim} className="mb-6">
         Find My Agreements
-      </Button> 
+      </Button>
+      <TrustBanner variant="extended" className="mb-6" />
     </div>
   );
 }

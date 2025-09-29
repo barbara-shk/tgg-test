@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
+import { TrustBanner } from '@/components/TrustBanner';
 
 export default function SignaturePage() {
   const router = useRouter();
@@ -27,7 +28,7 @@ export default function SignaturePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col"> 
+    <div className="min-h-screen flex flex-col">
       <main className="flex-1 p-6 max-w-md mx-auto bg-white">
         <form className="space-y-6">
           <fieldset className="relative">
@@ -61,9 +62,10 @@ export default function SignaturePage() {
           <Button onClick={handleSubmit} className="w-full">
             Submit Claim & Reveal
           </Button>
+
+          <TrustBanner variant="short" className="mb-6" />
         </form>
       </main>
- 
     </div>
   );
 }

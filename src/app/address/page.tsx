@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
+import { TrustBanner } from '@/components/TrustBanner';
 
 export default function AddressPage() {
   const router = useRouter();
@@ -62,7 +63,7 @@ export default function AddressPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col"> 
+    <div className="min-h-screen flex flex-col">
       <main className="flex-1 p-6">
         <h1 className="text-2xl font-bold mb-4">Your Current Address</h1>
         <p className="text-gray-600 mb-6">
@@ -135,7 +136,9 @@ export default function AddressPage() {
             </fieldset>
           )}
         </form>
-      </main> 
+
+        <TrustBanner variant="short" className="mb-6" />
+      </main>
     </div>
   );
 }
