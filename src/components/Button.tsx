@@ -5,7 +5,7 @@ export interface ButtonProps {
   children: ReactNode;
   onClick?: () => void;
   type?: 'button' | 'submit';
-  variant?: 'primary' | 'secondary' | 'outline' | 'disabled';
+  variant?: 'primary' | 'secondary' | 'outline' | 'disabled' | 'grey';
   icon?: 'search' | 'check' | 'chevron' | 'plus' | 'down' | 'upload' | null;
   iconPosition?: 'left' | 'right';
   className?: string;
@@ -35,7 +35,7 @@ export default function Button({
   down: <ChevronDownIcon className="w-5 h-5" />,
   upload: <ArrowUpTrayIcon className="w-5 h-5" />,
 };
-  const baseClasses = 'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-base';
+  const baseClasses = 'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-lg';
 
   const shapeClasses = {
     default: 'rounded-lg',
@@ -47,6 +47,7 @@ export default function Button({
     secondary: 'bg-[#00d9a3] text-white hover:bg-[#00c292] active:bg-[#00ab81]',
     outline: 'bg-transparent border-2 border-[#00d9a3] text-[#00d9a3] hover:bg-[#00d9a3] hover:text-white',
     disabled: 'bg-gray-400 text-white cursor-not-allowed',
+    grey: 'bg-[#B8B8BE] text-white hover:bg-gray-300',
   };
 
   const widthClass = fullWidth ? 'w-full' : 'w-auto';

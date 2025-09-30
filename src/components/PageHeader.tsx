@@ -43,11 +43,11 @@ export default function PageHeader({
           )}
 
           {description && (
-            <p
+            <div
               className={`text-gray-700 ${dense ? 'mt-2 text-base' : 'mt-3 text-lg'}`}
             >
               {description}
-            </p>
+            </div>
           )}
 
           {action?.label && (
