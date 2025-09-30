@@ -7,8 +7,8 @@ import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import TrustBanner from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
-import { validateContactInfo, ContactErrors } from '@/utils/validation';
-
+import { validateContactInfo, ContactErrors } from '@/utils/validation'; 
+import {FieldLabel} from '@/components/Field';
 export default function ContactInfoPage() {
   const router = useRouter();
   const { formData: contextData, setFormData } = useForm();
@@ -54,9 +54,7 @@ export default function ContactInfoPage() {
 
       <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
         <fieldset>
-          <legend className="text-lg font-semibold mb-2 text-gray-600">
-            Your Mobile Number
-          </legend>
+          <FieldLabel required>Your Mobile Number</FieldLabel>
           <p className="text-sm text-gray-600 mb-3">For example: 07123456789</p>
           <Input
             id='mobile'
@@ -68,6 +66,7 @@ export default function ContactInfoPage() {
             placeholder="Enter Mobile Number"
             aria-label="Mobile number"
             aria-invalid={!!errors.mobile}
+            required
           />
           {errors.mobile && (
             <p className="mt-2 text-sm text-red-600">{errors.mobile}</p>
@@ -75,9 +74,10 @@ export default function ContactInfoPage() {
         </fieldset>
 
         <fieldset>
-          <legend className="text-lg font-semibold mb-2 text-gray-600">
+          <FieldLabel required>
             Your Email Address
-          </legend>
+          </FieldLabel>
+          
           <p className="text-sm text-gray-600 mb-3">
             For example: John@example.co.uk
           </p>
@@ -91,6 +91,7 @@ export default function ContactInfoPage() {
             placeholder="Enter Email Address"
             aria-label="Email address"
             aria-invalid={!!errors.email}
+            required
           />
           {errors.email && (
             <p className="mt-2 text-sm text-red-600">{errors.email}</p>

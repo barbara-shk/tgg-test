@@ -1,35 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import { TrustBanner } from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
+import {Field} from '@/components/Field';
 import { validatePersonalDetails, PersonalDetailsErrors } from '@/utils/validation';
 
-function Field({
-  label,
-  children,
-  error,
-}: {
-  label: string;
-  children: React.ReactNode;
-  error?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-gray-700 mb-2 block">
-        {label}
-      </span>
-      {children}
-      {error && (
-        <p className="mt-2 text-sm text-red-600">{error}</p>
-      )}
-    </label>
-  );
-}
+
 
 export default function PersonalDetailsPage() {
   const router = useRouter();
@@ -89,14 +70,15 @@ export default function PersonalDetailsPage() {
         description="Your current personal details are essential to search for all finance agreements attached to your name."
       />
       <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
-        <Field label="Title" error={errors.title}>
+        <Field label="Title" error={errors.title} required>
           <select
             value={formData.title}
             onChange={(event) =>
               setLocalFormData({ ...formData, title: event.target.value })
             }
-            className={`w-full p-3 border ${errors.title ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500`}
+            className={`w-full p-3 border ${errors.title ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 ${formData.title === '' ? 'text-gray-500' : 'text-gray-900'}`}
             aria-invalid={!!errors.title}
+            required
           >
             <option value="">Select Title</option>
             <option value="Mr">Mr</option>
@@ -107,7 +89,7 @@ export default function PersonalDetailsPage() {
           </select>
         </Field>
 
-        <Field label="First Name" error={errors.firstName}>
+        <Field label="First Name" error={errors.firstName} required>
           <Input
             id="firstName"
             type="text"
@@ -117,10 +99,11 @@ export default function PersonalDetailsPage() {
             }
             placeholder="Enter your first name"
             aria-invalid={!!errors.firstName}
+            required
           />
         </Field>
 
-        <Field label="Surname" error={errors.surname}>
+        <Field label="Surname" error={errors.surname} required>
           <Input
             id="surname"
             type="text"
@@ -130,10 +113,11 @@ export default function PersonalDetailsPage() {
             }
             placeholder="Enter your surname"
             aria-invalid={!!errors.surname}
+            required
           />
         </Field>
 
-        <Field label="Date of Birth" error={errors.dateOfBirth}>
+        <Field label="Date of Birth" error={errors.dateOfBirth} required>
           <div className="grid grid-cols-3 gap-2">
             <Input
               id="day"
@@ -146,6 +130,7 @@ export default function PersonalDetailsPage() {
               maxLength={2}
               aria-label="Day"
               aria-invalid={!!errors.dateOfBirth}
+              required
             />
             <Input
               id="month"
@@ -158,6 +143,7 @@ export default function PersonalDetailsPage() {
               maxLength={2}
               aria-label="Month"
               aria-invalid={!!errors.dateOfBirth}
+              required
             />
             <Input
               id="year"
@@ -170,6 +156,7 @@ export default function PersonalDetailsPage() {
               maxLength={4}
               aria-label="Year"
               aria-invalid={!!errors.dateOfBirth}
+              required
             />
           </div>
         </Field>

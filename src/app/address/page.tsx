@@ -6,8 +6,10 @@ import Button from '@/components/Button';
 import PageHeader from '@/components/PageHeader';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
+import {Field} from '@/components/Field';
 import { TrustBanner } from '@/components/TrustBanner';
 import { validatePostcode, validateAddress, AddressErrors } from '@/utils/validation';
+ 
 
 export default function AddressPage() {
   const router = useRouter();
@@ -112,35 +114,31 @@ export default function AddressPage() {
               Enter your postcode and tap &lsquo;Search&rsquo;:
             </legend>
 
-            <label htmlFor="postcode" className="sr-only">
-              Postcode
-            </label>
             <div className="flex gap-2">
-              <div className='w-3/5'>
-
-              <Input
-                id="postcode" 
-                type="text"
-                value={formData.postcode}
-                onChange={(value) =>
-                  setLocalFormData({ ...formData, postcode: normalizePostcode(value) })
-                }
-                placeholder="Postcode"
-                aria-invalid={!!errors.postcode} 
-              />
-
+              <div className="w-3/5">
+                <Input
+                  id="postcode" 
+                  type="text"
+                  value={formData.postcode}
+                  onChange={(value) =>
+                    setLocalFormData({ ...formData, postcode: normalizePostcode(value) })
+                  }
+                  placeholder="Postcode"
+                  aria-invalid={!!errors.postcode}
+                  aria-label="Postcode"
+                />
               </div>
-              <div className='w-2/5 flex align-items-center'>
-              <Button
-                type="button"
-                onClick={handleSearch}
-                variant="primary" 
-                disabled={!formData.postcode}
-                shape='pill'
-                icon="search" 
-              >
-                Search
-              </Button>
+              <div className="w-2/5 flex items-center">
+                <Button
+                  type="button"
+                  onClick={handleSearch}
+                  variant="primary" 
+                  disabled={!formData.postcode}
+                  shape="pill"
+                  icon="search" 
+                >
+                  Search
+                </Button>
               </div>
             </div>
             {errors.postcode && (
@@ -149,77 +147,67 @@ export default function AddressPage() {
           </fieldset>
 
           {showAddressFields && (
-            <fieldset className="space-y-4">
-              <label htmlFor="addressLine1" className="sr-only">
-                Address Line 1
-              </label>
-              <Input
-                id="addressLine1" 
-                type="text"
-                value={formData.addressLine1}
-                onChange={(value) =>
-                  setLocalFormData({ ...formData, addressLine1: value })
-                }
-                placeholder="Address Line 1" 
-                aria-invalid={!!errors.addressLine1}
-              />
-              {errors.addressLine1 && (
-                <p className="mt-2 text-sm text-red-600">{errors.addressLine1}</p>
-              )}
+            <div className="space-y-4">
+              <Field label="Address Line 1" error={errors.addressLine1} required>
+                <Input
+                  id="addressLine1" 
+                  type="text"
+                  value={formData.addressLine1}
+                  onChange={(value) =>
+                    setLocalFormData({ ...formData, addressLine1: value })
+                  }
+                  placeholder="Address Line 1" 
+                  aria-invalid={!!errors.addressLine1}
+                  required
+                />
+              </Field>
 
-              <label htmlFor="addressLine2" className="sr-only">
-                Address Line 2 (optional)
-              </label>
-              <Input
-                id="addressLine2" 
-                type="text"
-                value={formData.addressLine2}
-                onChange={(value) =>
-                  setLocalFormData({ ...formData, addressLine2: value })
-                }
-                placeholder="Address Line 2 (optional)" 
-              />
+              <Field label="Address Line 2">
+                <Input
+                  id="addressLine2" 
+                  type="text"
+                  value={formData.addressLine2}
+                  onChange={(value) =>
+                    setLocalFormData({ ...formData, addressLine2: value })
+                  }
+                  placeholder="Address Line 2 (optional)" 
+                />
+              </Field>
 
-              <label htmlFor="townCity" className="sr-only">
-                Town/City
-              </label>
-              <Input
-                id="townCity" 
-                type="text"
-                value={formData.townCity}
-                onChange={(value) =>
-                  setLocalFormData({ ...formData, townCity: value })
-                }
-                placeholder="Town/City" 
-                aria-invalid={!!errors.townCity}
-              />
-              {errors.townCity && (
-                <p className="mt-2 text-sm text-red-600">{errors.townCity}</p>
-              )}
+              <Field label="Town/City" error={errors.townCity} required>
+                <Input
+                  id="townCity" 
+                  type="text"
+                  value={formData.townCity}
+                  onChange={(value) =>
+                    setLocalFormData({ ...formData, townCity: value })
+                  }
+                  placeholder="Town/City" 
+                  aria-invalid={!!errors.townCity}
+                  required
+                />
+              </Field>
 
-              <label htmlFor="county" className="sr-only">
-                County
-              </label>
-              <Input
-                id="county" 
-                type="text"
-                value={formData.county}
-                onChange={(value) =>
-                  setLocalFormData({ ...formData, county: value })
-                }
-                placeholder="County" 
-                aria-invalid={!!errors.county}
-              />
-              {errors.county && (
-                <p className="mt-2 text-sm text-red-600">{errors.county}</p>
-              )}
+              <Field label="County" error={errors.county} required>
+                <Input
+                  id="county" 
+                  type="text"
+                  value={formData.county}
+                  onChange={(value) =>
+                    setLocalFormData({ ...formData, county: value })
+                  }
+                  placeholder="County" 
+                  aria-invalid={!!errors.county}
+                  required
+                />
+              </Field>
 
               <p className="text-sm text-gray-600">
                 Please check the details above are correct before continuing.
               </p>
 
               <Button type="submit">Next &gt;</Button>
-            </fieldset>
+            </div>
           )}
         </form>
 
