@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation'; 
+import { useRouter } from 'next/navigation';
 import Button from '@/components/Button';
 import PageHeader from '@/components/PageHeader';
 import { useForm } from '@/context/FormContext';
