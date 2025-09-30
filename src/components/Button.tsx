@@ -15,7 +15,8 @@ export default function Button({
   className = '',
   disabled = false,
 }: ButtonProps) {
-  const baseClasses = 'w-full py-3 px-4 rounded font-medium transition-colors';
+  const baseClasses =
+    'w-full bg-[#ff0066] text-white font-semibold py-4 px-6 rounded-lg hover:bg-[#e6005c] transition-colors flex items-center justify-center gap-2';
 
   const variantClasses = {
     primary: 'bg-pink-600 hover:bg-pink-700 text-white',
