@@ -2,13 +2,13 @@
 
 import * as React from 'react';
 import { ReactNode } from 'react';
-import Button from './Button';
+import Button, { ButtonProps } from './Button';
 
 type Action = {
   label: string;
   onClick?: () => void;
   href?: string;
-  icon?: ReactNode;
+  icon?: ButtonProps['icon'];
 };
 
 type PageHeaderProps = {
@@ -52,10 +52,7 @@ export default function PageHeader({
 
           {action?.label && (
             <div className="mt-5">
-              <Button onClick={action.onClick}>
-                {action.icon && (
-                  <span className="mr-2 inline-flex">{action.icon}</span>
-                )}
+              <Button onClick={action.onClick} variant="primary" icon={action.icon}>
                 {action.label}
               </Button>
             </div>

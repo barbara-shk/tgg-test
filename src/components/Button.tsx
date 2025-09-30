@@ -1,10 +1,17 @@
-interface ButtonProps {
-  children: React.ReactNode;
+  import { MagnifyingGlassIcon, CheckIcon, ChevronRightIcon, PlusIcon, ChevronDownIcon, ArrowUpTrayIcon } from '@heroicons/react/24/outline';
+import { ReactNode } from 'react';
+
+export interface ButtonProps {
+  children: ReactNode;
   onClick?: () => void;
   type?: 'button' | 'submit';
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'outline' | 'disabled';
+  icon?: 'search' | 'check' | 'chevron' | 'plus' | 'down' | 'upload' | null;
+  iconPosition?: 'left' | 'right';
   className?: string;
   disabled?: boolean;
+  fullWidth?: boolean;
+  shape?: 'default' | 'pill';
 }
 
 export default function Button({
@@ -12,27 +19,50 @@ export default function Button({
   onClick,
   type = 'button',
   variant = 'primary',
+  shape = 'default',
+  icon = null,
+  iconPosition = 'left',
   className = '',
   disabled = false,
+  fullWidth = true,
 }: ButtonProps) {
-  const baseClasses =
-    'w-full bg-[#ff0066] text-white font-semibold py-4 px-6 rounded-lg hover:bg-[#e6005c] transition-colors flex items-center justify-center gap-2';
 
-  const variantClasses = {
-    primary: 'bg-pink-600 hover:bg-pink-700 text-white',
-    secondary: 'bg-gray-300 hover:bg-gray-400 text-gray-800',
+  const icons = {
+  search: <MagnifyingGlassIcon className="w-5 h-5" />,
+  check: <CheckIcon className="w-5 h-5" />,
+  chevron: <ChevronRightIcon className="w-4 h-4" />,
+  plus: <PlusIcon className="w-5 h-5" />,
+  down: <ChevronDownIcon className="w-5 h-5" />,
+  upload: <ArrowUpTrayIcon className="w-5 h-5" />,
+};
+  const baseClasses = 'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-base';
+
+  const shapeClasses = {
+    default: 'rounded-lg',
+    pill: 'rounded-full h-10',
   };
 
-  const disabledClasses = disabled ? 'opacity-50 cursor-not-allowed' : '';
+  const variantClasses = {
+    primary: 'bg-[#ff0066] text-white hover:bg-[#e6005c] active:bg-[#cc0052]',
+    secondary: 'bg-[#00d9a3] text-white hover:bg-[#00c292] active:bg-[#00ab81]',
+    outline: 'bg-transparent border-2 border-[#00d9a3] text-[#00d9a3] hover:bg-[#00d9a3] hover:text-white',
+    disabled: 'bg-gray-400 text-white cursor-not-allowed',
+  };
+
+  const widthClass = fullWidth ? 'w-full' : 'w-auto';
+  const disabledClass = disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';
+  const currentVariant = disabled ? 'disabled' : variant;
 
   return (
     <button
       type={type}
-      onClick={onClick}
+      onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className={`${baseClasses} ${variantClasses[variant]} ${disabledClasses} ${className}`}
+      className={`${baseClasses} ${shapeClasses[shape]} ${variantClasses[currentVariant]} ${widthClass} ${disabledClass} ${className}`}
     >
-      {children}
+      {icon && iconPosition === 'left' && icons[icon]}
+      <span>{children}</span>
+      {icon && iconPosition === 'right' && icons[icon]}
     </button>
   );
 }

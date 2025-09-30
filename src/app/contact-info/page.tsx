@@ -97,7 +97,7 @@ export default function ContactInfoPage() {
           )}
         </fieldset>
 
-        <Button type="submit">Find My Agreements</Button>
+        <Button type="submit" variant='primary'>Find My Agreements</Button>
 
         <TrustBanner variant="short" className="mb-6" />
       </form>

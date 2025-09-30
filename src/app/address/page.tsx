@@ -116,6 +116,8 @@ export default function AddressPage() {
               Postcode
             </label>
             <div className="flex gap-2">
+              <div className='w-3/5'>
+
               <Input
                 id="postcode" 
                 type="text"
@@ -124,17 +126,22 @@ export default function AddressPage() {
                   setLocalFormData({ ...formData, postcode: normalizePostcode(value) })
                 }
                 placeholder="Postcode"
-                aria-invalid={!!errors.postcode}
+                aria-invalid={!!errors.postcode} 
               />
+
+              </div>
+              <div className='w-2/5 flex align-items-center'>
               <Button
                 type="button"
                 onClick={handleSearch}
-                variant="primary"
-                className="px-6"
+                variant="primary" 
                 disabled={!formData.postcode}
+                shape='pill'
+                icon="search" 
               >
                 Search
               </Button>
+              </div>
             </div>
             {errors.postcode && (
               <p className="mt-2 text-sm text-red-600">{errors.postcode}</p>
