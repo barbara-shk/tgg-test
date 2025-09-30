@@ -27,7 +27,7 @@ export default function LandingPage() {
         action={{
           label: 'Find My Agreements',
           onClick: handleStartClaim,
-          icon: "search",
+          icon: 'search',
         }}
       />
       <LendersFaqSection className="mb-6" />

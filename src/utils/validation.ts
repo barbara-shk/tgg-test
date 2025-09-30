@@ -16,16 +16,16 @@ export interface PersonalDetailsErrors {
  */
 export function validateEmail(email: string): string | undefined {
   const trimmedEmail = email.trim();
-  
+
   if (!trimmedEmail) {
     return 'Email is required';
   }
-  
+
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(trimmedEmail)) {
     return 'Enter a valid email address (e.g., name@example.com)';
   }
-  
+
   return undefined;
 }
 
@@ -35,39 +35,42 @@ export function validateEmail(email: string): string | undefined {
  */
 export function validateMobile(mobile: string): string | undefined {
   const trimmedMobile = mobile.trim();
-  
+
   if (!trimmedMobile) {
     return 'Mobile number is required';
   }
-  
+
   const digitsOnly = /^\d+$/;
   if (!digitsOnly.test(trimmedMobile)) {
     return 'Mobile number must contain only digits';
   }
-  
+
   if (trimmedMobile.length < 10 || trimmedMobile.length > 15) {
     return 'Mobile number must be between 10-15 digits';
   }
-  
+
   return undefined;
 }
 
 /**
  * Validates all contact fields
  */
-export function validateContactInfo(mobile: string, email: string): ContactErrors {
+export function validateContactInfo(
+  mobile: string,
+  email: string
+): ContactErrors {
   const errors: ContactErrors = {};
-  
+
   const mobileError = validateMobile(mobile);
   if (mobileError) {
     errors.mobile = mobileError;
   }
-  
+
   const emailError = validateEmail(email);
   if (emailError) {
     errors.email = emailError;
   }
-  
+
   return errors;
 }
 
@@ -130,15 +133,15 @@ const UK_POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
  */
 export function validatePostcode(postcode: string): string | undefined {
   const trimmedPostcode = postcode.trim();
-  
+
   if (!trimmedPostcode) {
     return 'Postcode is required';
   }
-  
+
   if (!UK_POSTCODE.test(trimmedPostcode)) {
     return 'Enter a valid UK postcode';
   }
-  
+
   return undefined;
 }
 

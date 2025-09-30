@@ -52,7 +52,11 @@ export default function PageHeader({
 
           {action?.label && (
             <div className="mt-5">
-              <Button onClick={action.onClick} variant="primary" icon={action.icon}>
+              <Button
+                onClick={action.onClick}
+                variant="primary"
+                icon={action.icon}
+              >
                 {action.label}
               </Button>
             </div>

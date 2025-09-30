@@ -4,25 +4,27 @@ interface RegistrationNumberInputProps {
   className?: string;
 }
 
-export default function RegistrationNumberInput({ 
-  value, 
-  onChange, 
-  className = '' 
+export default function RegistrationNumberInput({
+  value,
+  onChange,
+  className = '',
 }: RegistrationNumberInputProps) {
   return (
     <div className={className}>
-      <label htmlFor="registration" className="block text-sm font-medium text-gray-700 mb-2">
+      <label
+        htmlFor="registration"
+        className="block text-sm font-medium text-gray-700 mb-2"
+      >
         Enter Vehicle Registration Number
       </label>
       <div className="flex items-stretch rounded-lg overflow-hidden border-2 border-gray-800 bg-[#FFD200]">
- 
         <div className="flex-shrink-0 w-12 bg-[#012169] flex items-center justify-center p-2">
-          <img 
-            src="/assets/gb-icon.svg" 
-            alt="GB" 
+          <img
+            src="/assets/gb-icon.svg"
+            alt="GB"
             className="h-16 object-contain"
           />
-        </div> 
+        </div>
         <input
           id="registration"
           type="text"

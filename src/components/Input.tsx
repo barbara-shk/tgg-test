@@ -17,7 +17,7 @@ export default function Input({
   placeholder,
   className = '',
   maxLength,
-  required = false
+  required = false,
 }: InputProps) {
   const baseClasses =
     'w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 text-gray-700';
@@ -30,7 +30,7 @@ export default function Input({
       placeholder={placeholder}
       className={`${baseClasses} ${className}`}
       maxLength={maxLength}
-      data-testid={id+'-input'}
+      data-testid={id + '-input'}
       required={required}
     />
   );

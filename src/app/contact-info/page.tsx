@@ -7,8 +7,8 @@ import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import TrustBanner from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
-import { validateContactInfo, ContactErrors } from '@/utils/validation'; 
-import {FieldLabel} from '@/components/Field';
+import { validateContactInfo, ContactErrors } from '@/utils/validation';
+import { FieldLabel } from '@/components/Field';
 export default function ContactInfoPage() {
   const router = useRouter();
   const { formData: contextData, setFormData } = useForm();
@@ -21,7 +21,10 @@ export default function ContactInfoPage() {
   const [errors, setErrors] = useState<ContactErrors>({});
 
   const handleNext = () => {
-    const validationErrors = validateContactInfo(formData.mobile, formData.email);
+    const validationErrors = validateContactInfo(
+      formData.mobile,
+      formData.email
+    );
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -33,7 +36,7 @@ export default function ContactInfoPage() {
       email: formData.email.trim().toLowerCase(),
     };
 
-    setFormData({ ...contextData, contactInfo }); 
+    setFormData({ ...contextData, contactInfo });
     router.push('/signature');
   };
 
@@ -52,12 +55,18 @@ export default function ContactInfoPage() {
         }
       />
 
-      <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
+      <form
+        className="space-y-6 p-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleNext();
+        }}
+      >
         <fieldset>
           <FieldLabel required>Your Mobile Number</FieldLabel>
           <p className="text-sm text-gray-600 mb-3">For example: 07123456789</p>
           <Input
-            id='mobile'
+            id="mobile"
             type="tel"
             value={formData.mobile}
             onChange={(value) =>
@@ -74,15 +83,13 @@ export default function ContactInfoPage() {
         </fieldset>
 
         <fieldset>
-          <FieldLabel required>
-            Your Email Address
-          </FieldLabel>
-          
+          <FieldLabel required>Your Email Address</FieldLabel>
+
           <p className="text-sm text-gray-600 mb-3">
             For example: John@example.co.uk
           </p>
           <Input
-            id='email'
+            id="email"
             type="email"
             value={formData.email}
             onChange={(value) =>
@@ -98,7 +105,9 @@ export default function ContactInfoPage() {
           )}
         </fieldset>
 
-        <Button type="submit" variant='primary'>Find My Agreements</Button>
+        <Button type="submit" variant="primary">
+          Find My Agreements
+        </Button>
 
         <TrustBanner variant="short" className="mb-6" />
       </form>

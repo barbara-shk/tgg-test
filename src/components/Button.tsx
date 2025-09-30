@@ -1,4 +1,11 @@
-  import { MagnifyingGlassIcon, CheckIcon, ChevronRightIcon, PlusIcon, ChevronDownIcon, ArrowUpTrayIcon } from '@heroicons/react/24/outline';
+import {
+  MagnifyingGlassIcon,
+  CheckIcon,
+  ChevronRightIcon,
+  PlusIcon,
+  ChevronDownIcon,
+  ArrowUpTrayIcon,
+} from '@heroicons/react/24/outline';
 import { ReactNode } from 'react';
 
 export interface ButtonProps {
@@ -26,16 +33,16 @@ export default function Button({
   disabled = false,
   fullWidth = true,
 }: ButtonProps) {
-
   const icons = {
-  search: <MagnifyingGlassIcon className="w-5 h-5" />,
-  check: <CheckIcon className="w-5 h-5" />,
-  chevron: <ChevronRightIcon className="w-4 h-4" />,
-  plus: <PlusIcon className="w-5 h-5" />,
-  down: <ChevronDownIcon className="w-5 h-5" />,
-  upload: <ArrowUpTrayIcon className="w-5 h-5" />,
-};
-  const baseClasses = 'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-lg';
+    search: <MagnifyingGlassIcon className="w-5 h-5" />,
+    check: <CheckIcon className="w-5 h-5" />,
+    chevron: <ChevronRightIcon className="w-4 h-4" />,
+    plus: <PlusIcon className="w-5 h-5" />,
+    down: <ChevronDownIcon className="w-5 h-5" />,
+    upload: <ArrowUpTrayIcon className="w-5 h-5" />,
+  };
+  const baseClasses =
+    'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-lg';
 
   const shapeClasses = {
     default: 'rounded-lg',
@@ -45,13 +52,16 @@ export default function Button({
   const variantClasses = {
     primary: 'bg-[#ff0066] text-white hover:bg-[#e6005c] active:bg-[#cc0052]',
     secondary: 'bg-[#00d9a3] text-white hover:bg-[#00c292] active:bg-[#00ab81]',
-    outline: 'bg-transparent border-2 border-[#00d9a3] text-[#00d9a3] hover:bg-[#00d9a3] hover:text-white',
+    outline:
+      'bg-transparent border-2 border-[#00d9a3] text-[#00d9a3] hover:bg-[#00d9a3] hover:text-white',
     disabled: 'bg-gray-400 text-white cursor-not-allowed',
     grey: 'bg-[#B8B8BE] text-white hover:bg-gray-300',
   };
 
   const widthClass = fullWidth ? 'w-full' : 'w-auto';
-  const disabledClass = disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';
+  const disabledClass = disabled
+    ? 'opacity-50 cursor-not-allowed pointer-events-none'
+    : '';
   const currentVariant = disabled ? 'disabled' : variant;
 
   return (

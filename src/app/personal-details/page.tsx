@@ -7,10 +7,11 @@ import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import { TrustBanner } from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
-import {Field} from '@/components/Field';
-import { validatePersonalDetails, PersonalDetailsErrors } from '@/utils/validation';
-
-
+import { Field } from '@/components/Field';
+import {
+  validatePersonalDetails,
+  PersonalDetailsErrors,
+} from '@/utils/validation';
 
 export default function PersonalDetailsPage() {
   const router = useRouter();
@@ -58,7 +59,7 @@ export default function PersonalDetailsPage() {
       ...contextData,
       personalDetails: personalDetails,
     });
- 
+
     router.push('/contact-info');
   };
 
@@ -69,7 +70,13 @@ export default function PersonalDetailsPage() {
         title="Your Personal Details"
         description="Your current personal details are essential to search for all finance agreements attached to your name."
       />
-      <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
+      <form
+        className="space-y-6 p-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleNext();
+        }}
+      >
         <Field label="Title" error={errors.title} required>
           <select
             value={formData.title}

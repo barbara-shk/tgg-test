@@ -6,10 +6,13 @@ import Button from '@/components/Button';
 import PageHeader from '@/components/PageHeader';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
-import {Field} from '@/components/Field';
+import { Field } from '@/components/Field';
 import { TrustBanner } from '@/components/TrustBanner';
-import { validatePostcode, validateAddress, AddressErrors } from '@/utils/validation';
- 
+import {
+  validatePostcode,
+  validateAddress,
+  AddressErrors,
+} from '@/utils/validation';
 
 export default function AddressPage() {
   const router = useRouter();
@@ -25,10 +28,14 @@ export default function AddressPage() {
 
   const [showAddressFields, setShowAddressFields] = useState(false);
   const [errors, setErrors] = useState<AddressErrors>({});
- 
+
   const normalizePostcode = (p: string) =>
-    p.trim().toUpperCase().replace(/\s+/g, '').replace(/([A-Z0-9]{3})$/, ' $1');
- 
+    p
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, '')
+      .replace(/([A-Z0-9]{3})$/, ' $1');
+
   useEffect(() => {
     setLocalFormData({
       postcode: contextData.address?.postcode || '',
@@ -40,7 +47,7 @@ export default function AddressPage() {
 
     if (contextData.address?.postcode) {
       setShowAddressFields(true);
-    } 
+    }
   }, []);
 
   const handleSearch = () => {
@@ -57,7 +64,7 @@ export default function AddressPage() {
 
   const handleNext = () => {
     const validationErrors = validateAddress(
-      formData.postcode,  
+      formData.postcode,
       formData.addressLine1,
       formData.townCity,
       formData.county
@@ -117,11 +124,14 @@ export default function AddressPage() {
             <div className="flex gap-2">
               <div className="w-3/5">
                 <Input
-                  id="postcode" 
+                  id="postcode"
                   type="text"
                   value={formData.postcode}
                   onChange={(value) =>
-                    setLocalFormData({ ...formData, postcode: normalizePostcode(value) })
+                    setLocalFormData({
+                      ...formData,
+                      postcode: normalizePostcode(value),
+                    })
                   }
                   placeholder="Postcode"
                   aria-invalid={!!errors.postcode}
@@ -132,10 +142,10 @@ export default function AddressPage() {
                 <Button
                   type="button"
                   onClick={handleSearch}
-                  variant="primary" 
+                  variant="primary"
                   disabled={!formData.postcode}
                   shape="pill"
-                  icon="search" 
+                  icon="search"
                 >
                   Search
                 </Button>
@@ -148,15 +158,19 @@ export default function AddressPage() {
 
           {showAddressFields && (
             <div className="space-y-4">
-              <Field label="Address Line 1" error={errors.addressLine1} required>
+              <Field
+                label="Address Line 1"
+                error={errors.addressLine1}
+                required
+              >
                 <Input
-                  id="addressLine1" 
+                  id="addressLine1"
                   type="text"
                   value={formData.addressLine1}
                   onChange={(value) =>
                     setLocalFormData({ ...formData, addressLine1: value })
                   }
-                  placeholder="Address Line 1" 
+                  placeholder="Address Line 1"
                   aria-invalid={!!errors.addressLine1}
                   required
                 />
@@ -164,25 +178,25 @@ export default function AddressPage() {
 
               <Field label="Address Line 2">
                 <Input
-                  id="addressLine2" 
+                  id="addressLine2"
                   type="text"
                   value={formData.addressLine2}
                   onChange={(value) =>
                     setLocalFormData({ ...formData, addressLine2: value })
                   }
-                  placeholder="Address Line 2 (optional)" 
+                  placeholder="Address Line 2 (optional)"
                 />
               </Field>
 
               <Field label="Town/City" error={errors.townCity} required>
                 <Input
-                  id="townCity" 
+                  id="townCity"
                   type="text"
                   value={formData.townCity}
                   onChange={(value) =>
                     setLocalFormData({ ...formData, townCity: value })
                   }
-                  placeholder="Town/City" 
+                  placeholder="Town/City"
                   aria-invalid={!!errors.townCity}
                   required
                 />
@@ -190,13 +204,13 @@ export default function AddressPage() {
 
               <Field label="County" error={errors.county} required>
                 <Input
-                  id="county" 
+                  id="county"
                   type="text"
                   value={formData.county}
                   onChange={(value) =>
                     setLocalFormData({ ...formData, county: value })
                   }
-                  placeholder="County" 
+                  placeholder="County"
                   aria-invalid={!!errors.county}
                   required
                 />
