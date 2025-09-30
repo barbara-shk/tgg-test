@@ -7,6 +7,7 @@ import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import TrustBanner from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
+import { validateContactInfo, ContactErrors } from '@/utils/validation';
 
 export default function ContactInfoPage() {
   const router = useRouter();
@@ -17,8 +18,22 @@ export default function ContactInfoPage() {
     email: contextData.contactInfo?.email || '',
   });
 
+  const [errors, setErrors] = useState<ContactErrors>({});
+
   const handleNext = () => {
-    console.log('Contact info:', formData);
+    const validationErrors = validateContactInfo(formData.mobile, formData.email);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    const contactInfo = {
+      mobile: formData.mobile.trim(),
+      email: formData.email.trim().toLowerCase(),
+    };
+
+    setFormData({ ...contextData, contactInfo }); 
     router.push('/signature');
   };
 
@@ -27,24 +42,24 @@ export default function ContactInfoPage() {
       <PageHeader
         dense
         title="Enter Mobile Number and Email Address"
-        description="
-                  We will use these details to cross reference any car finance agreements you’ve had."
+        description="We will use these details to cross reference any car finance agreements you've had."
         icon={
           <img
             src="/assets/personal-details-icon.svg"
             alt="Home"
-            className="w-14 h-14 md:w-16 md:h-16 "
+            className="w-14 h-14 md:w-16 md:h-16"
           />
         }
       />
 
-      <form className="space-y-6 p-6">
+      <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
         <fieldset>
           <legend className="text-lg font-semibold mb-2 text-gray-600">
             Your Mobile Number
           </legend>
           <p className="text-sm text-gray-600 mb-3">For example: 07123456789</p>
           <Input
+            id='mobile'
             type="tel"
             value={formData.mobile}
             onChange={(value) =>
@@ -52,7 +67,11 @@ export default function ContactInfoPage() {
             }
             placeholder="Enter Mobile Number"
             aria-label="Mobile number"
+            aria-invalid={!!errors.mobile}
           />
+          {errors.mobile && (
+            <p className="mt-2 text-sm text-red-600">{errors.mobile}</p>
+          )}
         </fieldset>
 
         <fieldset>
@@ -63,6 +82,7 @@ export default function ContactInfoPage() {
             For example: John@example.co.uk
           </p>
           <Input
+            id='email'
             type="email"
             value={formData.email}
             onChange={(value) =>
@@ -70,10 +90,14 @@ export default function ContactInfoPage() {
             }
             placeholder="Enter Email Address"
             aria-label="Email address"
+            aria-invalid={!!errors.email}
           />
+          {errors.email && (
+            <p className="mt-2 text-sm text-red-600">{errors.email}</p>
+          )}
         </fieldset>
 
-        <Button onClick={handleNext}>Find My Agreements</Button>
+        <Button type="submit">Find My Agreements</Button>
 
         <TrustBanner variant="short" className="mb-6" />
       </form>

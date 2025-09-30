@@ -1,4 +1,5 @@
 interface InputProps {
+  id: string;
   type?: string;
   value: string;
   onChange: (value: string) => void;
@@ -8,6 +9,7 @@ interface InputProps {
 }
 
 export default function Input({
+  id,
   type = 'text',
   value,
   onChange,
@@ -26,6 +28,7 @@ export default function Input({
       placeholder={placeholder}
       className={`${baseClasses} ${className}`}
       maxLength={maxLength}
+      data-testid={id+'-input'}
     />
   );
 }

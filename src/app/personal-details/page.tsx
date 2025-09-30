@@ -7,13 +7,16 @@ import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import { TrustBanner } from '@/components/TrustBanner';
 import PageHeader from '@/components/PageHeader';
+import { validatePersonalDetails, PersonalDetailsErrors } from '@/utils/validation';
 
 function Field({
   label,
   children,
+  error,
 }: {
   label: string;
   children: React.ReactNode;
+  error?: string;
 }) {
   return (
     <label className="block">
@@ -21,6 +24,9 @@ function Field({
         {label}
       </span>
       {children}
+      {error && (
+        <p className="mt-2 text-sm text-red-600">{error}</p>
+      )}
     </label>
   );
 }
@@ -38,11 +44,28 @@ export default function PersonalDetailsPage() {
     year: contextData.personalDetails?.dateOfBirth?.year || '',
   });
 
+  const [errors, setErrors] = useState<PersonalDetailsErrors>({});
+
   const handleNext = () => {
+    const validationErrors = validatePersonalDetails(
+      formData.title,
+      formData.firstName,
+      formData.surname,
+      formData.day,
+      formData.month,
+      formData.year
+    );
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
     const personalDetails = {
       title: formData.title,
-      firstName: formData.firstName,
-      surname: formData.surname,
+      firstName: formData.firstName.trim(),
+      surname: formData.surname.trim(),
       dateOfBirth: {
         day: formData.day,
         month: formData.month,
@@ -54,8 +77,7 @@ export default function PersonalDetailsPage() {
       ...contextData,
       personalDetails: personalDetails,
     });
-
-    console.log('Saved to context:', personalDetails);
+ 
     router.push('/contact-info');
   };
 
@@ -64,18 +86,17 @@ export default function PersonalDetailsPage() {
       <PageHeader
         dense
         title="Your Personal Details"
-        description="
-          Your current personal details are essential to search for all finance
-          agreements attached to your name."
+        description="Your current personal details are essential to search for all finance agreements attached to your name."
       />
-      <form className="space-y-6 p-6">
-        <Field label="Title">
+      <form className="space-y-6 p-6" onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
+        <Field label="Title" error={errors.title}>
           <select
             value={formData.title}
             onChange={(event) =>
               setLocalFormData({ ...formData, title: event.target.value })
             }
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
+            className={`w-full p-3 border ${errors.title ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500`}
+            aria-invalid={!!errors.title}
           >
             <option value="">Select Title</option>
             <option value="Mr">Mr</option>
@@ -86,32 +107,36 @@ export default function PersonalDetailsPage() {
           </select>
         </Field>
 
-        <Field label="First Name">
+        <Field label="First Name" error={errors.firstName}>
           <Input
+            id="firstName"
             type="text"
             value={formData.firstName}
             onChange={(value) =>
               setLocalFormData({ ...formData, firstName: value })
             }
             placeholder="Enter your first name"
+            aria-invalid={!!errors.firstName}
           />
         </Field>
 
-        <Field label="Surname">
+        <Field label="Surname" error={errors.surname}>
           <Input
+            id="surname"
             type="text"
             value={formData.surname}
             onChange={(value) =>
               setLocalFormData({ ...formData, surname: value })
             }
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
             placeholder="Enter your surname"
+            aria-invalid={!!errors.surname}
           />
         </Field>
 
-        <Field label="Date of Birth">
+        <Field label="Date of Birth" error={errors.dateOfBirth}>
           <div className="grid grid-cols-3 gap-2">
             <Input
+              id="day"
               type="text"
               placeholder="DD"
               value={formData.day}
@@ -119,8 +144,11 @@ export default function PersonalDetailsPage() {
                 setLocalFormData({ ...formData, day: value })
               }
               maxLength={2}
+              aria-label="Day"
+              aria-invalid={!!errors.dateOfBirth}
             />
             <Input
+              id="month"
               type="text"
               placeholder="MM"
               value={formData.month}
@@ -128,8 +156,11 @@ export default function PersonalDetailsPage() {
                 setLocalFormData({ ...formData, month: value })
               }
               maxLength={2}
+              aria-label="Month"
+              aria-invalid={!!errors.dateOfBirth}
             />
             <Input
+              id="year"
               type="text"
               placeholder="YYYY"
               value={formData.year}
@@ -137,11 +168,13 @@ export default function PersonalDetailsPage() {
                 setLocalFormData({ ...formData, year: value })
               }
               maxLength={4}
+              aria-label="Year"
+              aria-invalid={!!errors.dateOfBirth}
             />
           </div>
         </Field>
 
-        <Button onClick={handleNext}>Next &gt;</Button>
+        <Button type="submit">Next &gt;</Button>
 
         <TrustBanner variant="short" className="mb-6" />
       </form>

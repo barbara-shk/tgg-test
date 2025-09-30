@@ -16,9 +16,7 @@ export default function SignaturePage() {
     setFormData({
       ...contextData,
       signature: signature,
-    });
-
-    console.log('Final form data:', { ...contextData, signature });
+    }); 
     router.push('/thank-you');
   };
 

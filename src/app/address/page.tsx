@@ -7,6 +7,7 @@ import PageHeader from '@/components/PageHeader';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import { TrustBanner } from '@/components/TrustBanner';
+import { validatePostcode, validateAddress, AddressErrors } from '@/utils/validation';
 
 export default function AddressPage() {
   const router = useRouter();
@@ -21,7 +22,11 @@ export default function AddressPage() {
   });
 
   const [showAddressFields, setShowAddressFields] = useState(false);
-
+  const [errors, setErrors] = useState<AddressErrors>({});
+ 
+  const normalizePostcode = (p: string) =>
+    p.trim().toUpperCase().replace(/\s+/g, '').replace(/([A-Z0-9]{3})$/, ' $1');
+ 
   useEffect(() => {
     setLocalFormData({
       postcode: contextData.address?.postcode || '',
@@ -33,23 +38,41 @@ export default function AddressPage() {
 
     if (contextData.address?.postcode) {
       setShowAddressFields(true);
-    }
-  }, [contextData]);
+    } 
+  }, []);
 
   const handleSearch = () => {
-    if (formData.postcode.trim()) {
-      setShowAddressFields(true);
-      console.log('Searching postcode:', formData.postcode);
+    const postcodeError = validatePostcode(formData.postcode);
+
+    if (postcodeError) {
+      setErrors({ postcode: postcodeError });
+      return;
     }
+
+    setErrors({});
+    setShowAddressFields(true);
   };
 
   const handleNext = () => {
+    const validationErrors = validateAddress(
+      formData.postcode,  
+      formData.addressLine1,
+      formData.townCity,
+      formData.county
+    );
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
     const address = {
       postcode: formData.postcode,
-      addressLine1: formData.addressLine1,
-      addressLine2: formData.addressLine2,
-      townCity: formData.townCity,
-      county: formData.county,
+      addressLine1: formData.addressLine1.trim(),
+      addressLine2: formData.addressLine2.trim(),
+      townCity: formData.townCity.trim(),
+      county: formData.county.trim(),
     };
 
     setFormData({
@@ -57,7 +80,6 @@ export default function AddressPage() {
       address,
     });
 
-    console.log('Saved address:', address);
     router.push('/personal-details');
   };
 
@@ -90,63 +112,100 @@ export default function AddressPage() {
               Enter your postcode and tap &lsquo;Search&rsquo;:
             </legend>
 
+            <label htmlFor="postcode" className="sr-only">
+              Postcode
+            </label>
             <div className="flex gap-2">
               <Input
+                id="postcode" 
                 type="text"
                 value={formData.postcode}
                 onChange={(value) =>
-                  setLocalFormData({ ...formData, postcode: value })
+                  setLocalFormData({ ...formData, postcode: normalizePostcode(value) })
                 }
                 placeholder="Postcode"
+                aria-invalid={!!errors.postcode}
               />
               <Button
                 type="button"
                 onClick={handleSearch}
                 variant="primary"
                 className="px-6"
+                disabled={!formData.postcode}
               >
                 Search
               </Button>
             </div>
+            {errors.postcode && (
+              <p className="mt-2 text-sm text-red-600">{errors.postcode}</p>
+            )}
           </fieldset>
 
           {showAddressFields && (
             <fieldset className="space-y-4">
+              <label htmlFor="addressLine1" className="sr-only">
+                Address Line 1
+              </label>
               <Input
+                id="addressLine1" 
                 type="text"
                 value={formData.addressLine1}
                 onChange={(value) =>
                   setLocalFormData({ ...formData, addressLine1: value })
                 }
-                placeholder="Address Line 1"
+                placeholder="Address Line 1" 
+                aria-invalid={!!errors.addressLine1}
               />
+              {errors.addressLine1 && (
+                <p className="mt-2 text-sm text-red-600">{errors.addressLine1}</p>
+              )}
 
+              <label htmlFor="addressLine2" className="sr-only">
+                Address Line 2 (optional)
+              </label>
               <Input
+                id="addressLine2" 
                 type="text"
                 value={formData.addressLine2}
                 onChange={(value) =>
                   setLocalFormData({ ...formData, addressLine2: value })
                 }
-                placeholder="Address Line 2"
+                placeholder="Address Line 2 (optional)" 
               />
 
+              <label htmlFor="townCity" className="sr-only">
+                Town/City
+              </label>
               <Input
+                id="townCity" 
                 type="text"
                 value={formData.townCity}
                 onChange={(value) =>
                   setLocalFormData({ ...formData, townCity: value })
                 }
-                placeholder="Town/City"
+                placeholder="Town/City" 
+                aria-invalid={!!errors.townCity}
               />
+              {errors.townCity && (
+                <p className="mt-2 text-sm text-red-600">{errors.townCity}</p>
+              )}
 
+              <label htmlFor="county" className="sr-only">
+                County
+              </label>
               <Input
+                id="county" 
                 type="text"
                 value={formData.county}
                 onChange={(value) =>
                   setLocalFormData({ ...formData, county: value })
                 }
-                placeholder="County"
+                placeholder="County" 
+                aria-invalid={!!errors.county}
               />
+              {errors.county && (
+                <p className="mt-2 text-sm text-red-600">{errors.county}</p>
+              )}
 
               <p className="text-sm text-gray-600">
                 Please check the details above are correct before continuing.
