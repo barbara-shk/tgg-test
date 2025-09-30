@@ -13,7 +13,7 @@ export interface ButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit';
   variant?: 'primary' | 'secondary' | 'outline' | 'disabled' | 'grey';
-  icon?: 'search' | 'check' | 'chevron' | 'plus' | 'down' | 'upload' | null;
+  icon?: 'search' | 'check' | 'chevron' | 'plus' | 'down' | 'upload' | 'whatsapp' | null;
   iconPosition?: 'left' | 'right';
   className?: string;
   disabled?: boolean;
@@ -40,6 +40,7 @@ export default function Button({
     plus: <PlusIcon className="w-5 h-5" />,
     down: <ChevronDownIcon className="w-5 h-5" />,
     upload: <ArrowUpTrayIcon className="w-5 h-5" />,
+    whatsapp: <img src="/assets/whatsapp-logo.svg" alt="WhatsApp" className="w-5 h-5" />,
   };
   const baseClasses =
     'font-semibold py-4 px-6 transition-all duration-200 flex items-center justify-center gap-2 text-lg';
