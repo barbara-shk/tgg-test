@@ -1,13 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { useRouter } from 'next/navigation'; 
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import TrustBanner from '@/components/TrustBanner';
+import PageHeader from '@/components/PageHeader';
 
 export default function ContactInfoPage() {
   const router = useRouter();
@@ -24,65 +23,60 @@ export default function ContactInfoPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main className="flex-1 p-6">
-        <h1 className="text-2xl font-bold mb-4">
-          Enter Mobile Number and Email Address
-        </h1>
-        <p className="text-gray-600 mb-6">
-          We will use these details to cross reference any car finance
-          agreements you've had.
-        </p>
+    <main className="flex-1">
+      <PageHeader
+        dense
+        title="Enter Mobile Number and Email Address"
+        description="
+                  We will use these details to cross reference any car finance agreements you’ve had."
+        icon={
+          <img
+            src="/assets/personal-details-icon.svg"
+            alt="Home"
+            className="w-14 h-14 md:w-16 md:h-16 "
+          />
+        }
+      />
 
-        <aside className="bg-gray-100 p-4 rounded mb-6">
-          <p className="text-sm text-gray-600">
-            Previous data: {contextData.personalDetails?.firstName}{' '}
-            {contextData.personalDetails?.surname}
+      <form className="space-y-6 p-6">
+        <fieldset>
+          <legend className="text-lg font-semibold mb-2 text-gray-600">
+            Your Mobile Number
+          </legend>
+          <p className="text-sm text-gray-600 mb-3">For example: 07123456789</p>
+          <Input
+            type="tel"
+            value={formData.mobile}
+            onChange={(value) =>
+              setLocalFormData({ ...formData, mobile: value })
+            }
+            placeholder="Enter Mobile Number"
+            aria-label="Mobile number"
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend className="text-lg font-semibold mb-2 text-gray-600">
+            Your Email Address
+          </legend>
+          <p className="text-sm text-gray-600 mb-3">
+            For example: John@example.co.uk
           </p>
-        </aside>
+          <Input
+            type="email"
+            value={formData.email}
+            onChange={(value) =>
+              setLocalFormData({ ...formData, email: value })
+            }
+            placeholder="Enter Email Address"
+            aria-label="Email address"
+          />
+        </fieldset>
 
-        <form className="space-y-6">
-          <fieldset>
-            <legend className="text-lg font-semibold mb-2 text-gray-600">
-              Your Mobile Number
-            </legend>
-            <p className="text-sm text-gray-600 mb-3">
-              For example: 07123456789
-            </p>
-            <Input
-              type="tel"
-              value={formData.mobile}
-              onChange={(value) =>
-                setLocalFormData({ ...formData, mobile: value })
-              }
-              placeholder="Enter Mobile Number"
-              aria-label="Mobile number"
-            />
-          </fieldset>
+        <Button onClick={handleNext}>Find My Agreements</Button>
 
-          <fieldset>
-            <legend className="text-lg font-semibold mb-2 text-gray-600">
-              Your Email Address
-            </legend>
-            <p className="text-sm text-gray-600 mb-3">
-              For example: John@example.co.uk
-            </p>
-            <Input
-              type="email"
-              value={formData.email}
-              onChange={(value) =>
-                setLocalFormData({ ...formData, email: value })
-              }
-              placeholder="Enter Email Address"
-              aria-label="Email address"
-            />
-          </fieldset>
-
-          <Button onClick={handleNext}>Find My Agreements</Button>
-
-          <TrustBanner variant="short" className="mb-6" />
-        </form>
-      </main>
-    </div>
+        <TrustBanner variant="short" className="mb-6" />
+      </form>
+    </main>
   );
 }

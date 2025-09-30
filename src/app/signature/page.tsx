@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { useRouter } from 'next/navigation'; 
 import Button from '@/components/Button';
 import { useForm } from '@/context/FormContext';
 import { TrustBanner } from '@/components/TrustBanner';
+import PageHeader from '@/components/PageHeader';
 
 export default function SignaturePage() {
   const router = useRouter();
@@ -27,10 +26,20 @@ export default function SignaturePage() {
     setSignature('');
   };
 
-  return (
-    <div className="min-h-screen flex flex-col">
-      <main className="flex-1 p-6 max-w-md mx-auto bg-white">
-        <form className="space-y-6">
+  return ( 
+      <main className="flex-1max-w-md mx-auto bg-white">
+              <PageHeader
+                dense
+                title={
+                  <>
+                    <span className='text-green-500'>Great News, {contextData.personalDetails.firstName && (contextData.personalDetails.firstName + ',')}</span> we've found <b>3</b> claims
+                  </>
+                }
+                description="
+                          We will use these details to cross reference any car finance agreements you’ve had."
+ 
+              />
+        <form className="space-y-6  p-6 ">
           <fieldset className="relative">
             <legend className="sr-only">Digital Signature</legend>
             <section className="border-2 border-dashed border-gray-300 p-6 rounded-lg bg-gray-50 min-h-[120px] flex items-end">
@@ -65,7 +74,6 @@ export default function SignaturePage() {
 
           <TrustBanner variant="short" className="mb-6" />
         </form>
-      </main>
-    </div>
+      </main> 
   );
 }

@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { useRouter } from 'next/navigation'; 
 import Button from '@/components/Button';
+import PageHeader from '@/components/PageHeader';
 import { useForm } from '@/context/FormContext';
 import Input from '@/components/Input';
 import { TrustBanner } from '@/components/TrustBanner';
@@ -55,7 +54,7 @@ export default function AddressPage() {
 
     setFormData({
       ...contextData,
-      address: address,
+      address,
     });
 
     console.log('Saved address:', address);
@@ -63,18 +62,34 @@ export default function AddressPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main className="flex-1 p-6">
-        <h1 className="text-2xl font-bold mb-4">Your Current Address</h1>
-        <p className="text-gray-600 mb-6">
-          We need your current address to find your finance agreements
-        </p>
+    <main className="flex-1">
+      <PageHeader
+        dense
+        className="mb-2"
+        title="Your Current Address"
+        description="We need your current address to find your finance agreements"
+        icon={
+          <img
+            src="/assets/home-icon.svg"
+            alt="Home"
+            className="w-14 h-14 md:w-16 md:h-16"
+          />
+        }
+      />
 
-        <form className="space-y-6">
+      <section className="px-4 md:px-6 pb-8">
+        <form
+          className="space-y-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            showAddressFields ? handleNext() : handleSearch();
+          }}
+        >
           <fieldset>
-            <legend className="text-lg font-semibold mb-2">
-              Enter your postcode and tap 'Search':
+            <legend className="mb-2 text-gray-600">
+              Enter your postcode and tap &lsquo;Search&rsquo;:
             </legend>
+
             <div className="flex gap-2">
               <Input
                 type="text"
@@ -82,9 +97,14 @@ export default function AddressPage() {
                 onChange={(value) =>
                   setLocalFormData({ ...formData, postcode: value })
                 }
-                placeholder="Enter your postcode"
+                placeholder="Postcode"
               />
-              <Button onClick={handleSearch} variant="primary" className="px-6">
+              <Button
+                type="button"
+                onClick={handleSearch}
+                variant="primary"
+                className="px-6"
+              >
                 Search
               </Button>
             </div>
@@ -132,13 +152,13 @@ export default function AddressPage() {
                 Please check the details above are correct before continuing.
               </p>
 
-              <Button onClick={handleNext}>Next &gt;</Button>
+              <Button type="submit">Next &gt;</Button>
             </fieldset>
           )}
         </form>
 
-        <TrustBanner variant="short" className="mb-6" />
-      </main>
-    </div>
+        <TrustBanner variant="short" className="mt-8" />
+      </section>
+    </main>
   );
 }
