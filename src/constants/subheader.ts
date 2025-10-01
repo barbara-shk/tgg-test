@@ -1,4 +1,4 @@
-export const SUBHEADER_CONSTANTS = {
+export const SUBHEADER_CONSTANTS: Record<string, string> = {
   '/': '1,000,000+ drivers helped so far',
   '/personal-details':
     '32.62 million drivers at risk of losing out on compensation',
