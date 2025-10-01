@@ -29,6 +29,6 @@ export interface FormData {
   signature: string;
 }
 
-export interface ValidationErrors {
+export interface GenericValidationErrors {
   [key: string]: string;
 }
